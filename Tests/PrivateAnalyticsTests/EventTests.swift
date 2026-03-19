@@ -8,14 +8,14 @@ struct EventTests {
 
   @Test func encodeDecodeRoundTrip() throws {
     let event = AnalyticsEvent(
-      name: "test_event",
+      event: "test_event",
       properties: ["key": "value", "count": 42],
       device_id: "device-1",
       session_id: "session-1",
       app_id: "com.test",
       app_version: "1.0",
       app_build: "1",
-      os_name: "macOS",
+      platform: "macOS",
       os_version: "14.0"
     )
 
@@ -27,7 +27,7 @@ struct EventTests {
     decoder.dateDecodingStrategy = .iso8601
     let decoded = try decoder.decode(AnalyticsEvent.self, from: data)
 
-    #expect(decoded.name == "test_event")
+    #expect(decoded.event == "test_event")
     #expect(decoded.device_id == "device-1")
     #expect(decoded.properties["key"] == "value")
     #expect(decoded.properties["count"] == 42)
@@ -35,13 +35,13 @@ struct EventTests {
 
   @Test func snakeCaseKeys() throws {
     let event = AnalyticsEvent(
-      name: "test",
+      event: "test",
       device_id: "d",
       session_id: "s",
       app_id: "a",
       app_version: "1",
       app_build: "1",
-      os_name: "macOS",
+      platform: "macOS",
       os_version: "14"
     )
 
@@ -54,7 +54,7 @@ struct EventTests {
     #expect(json.keys.contains("session_id"))
     #expect(json.keys.contains("app_id"))
     #expect(json.keys.contains("app_version"))
-    #expect(json.keys.contains("os_name"))
+    #expect(json.keys.contains("platform"))
   }
 
   @Test func anyCodableTypes() throws {

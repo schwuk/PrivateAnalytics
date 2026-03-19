@@ -59,14 +59,14 @@ actor AnalyticsActor {
     }
 
     let event = AnalyticsEvent(
-      name: name,
+      event: name,
       properties: properties,
       device_id: environment.deviceId,
       session_id: environment.sessionId,
       app_id: config.appId,
       app_version: environment.appVersion,
       app_build: environment.appBuild,
-      os_name: environment.osName,
+      platform: environment.platform,
       os_version: environment.osVersion
     )
 
@@ -149,9 +149,9 @@ actor AnalyticsActor {
 
     // Remove sent batch from queue
     let sentSet = Set(
-      batch.map { "\($0.timestamp.timeIntervalSince1970)-\($0.name)-\($0.session_id)" })
+      batch.map { "\($0.timestamp.timeIntervalSince1970)-\($0.event)-\($0.session_id)" })
     queue.removeAll {
-      sentSet.contains("\($0.timestamp.timeIntervalSince1970)-\($0.name)-\($0.session_id)")
+      sentSet.contains("\($0.timestamp.timeIntervalSince1970)-\($0.event)-\($0.session_id)")
     }
 
     // Re-queue server errors

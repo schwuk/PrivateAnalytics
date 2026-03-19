@@ -74,7 +74,7 @@ analytics.onError { error in
 
 ## Pocketbase setup
 
-1. Create an `analytics_events` collection with fields matching the event schema: `name`, `properties` (json), `timestamp` (date), `device_id`, `session_id`, `app_id`, `app_version`, `app_build`, `os_name`, `os_version`.
+1. Create an `analytics_events` collection with fields matching the event schema: `event`, `properties` (json), `timestamp` (date), `device_id`, `session_id`, `app_id`, `app_version`, `app_build`, `platform`, `os_version`.
 2. Enable the batch API in Pocketbase settings.
 3. Create an API token with write access to the collection.
 

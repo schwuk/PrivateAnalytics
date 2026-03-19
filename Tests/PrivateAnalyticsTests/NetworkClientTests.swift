@@ -10,13 +10,13 @@ struct NetworkClientTests {
     let mock = MockNetworkClient()
     let events = [
       AnalyticsEvent(
-        name: "test",
+        event: "test",
         device_id: "d",
         session_id: "s",
         app_id: "com.test",
         app_version: "1",
         app_build: "1",
-        os_name: "macOS",
+        platform: "macOS",
         os_version: "14"
       )
     ]

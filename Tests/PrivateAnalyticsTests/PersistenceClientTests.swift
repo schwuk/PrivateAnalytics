@@ -16,13 +16,13 @@ struct PersistenceClientTests {
     let client = makeTempClient()
     let events = [
       AnalyticsEvent(
-        name: "test",
+        event: "test",
         device_id: "d",
         session_id: "s",
         app_id: "com.test",
         app_version: "1",
         app_build: "1",
-        os_name: "macOS",
+        platform: "macOS",
         os_version: "14"
       )
     ]
@@ -30,7 +30,7 @@ struct PersistenceClientTests {
     try client.save(events)
     let loaded = try client.load()
     #expect(loaded.count == 1)
-    #expect(loaded[0].name == "test")
+    #expect(loaded[0].event == "test")
   }
 
   @Test func loadFromEmptyReturnsEmpty() throws {
@@ -43,13 +43,13 @@ struct PersistenceClientTests {
     let client = makeTempClient()
     let events = [
       AnalyticsEvent(
-        name: "test",
+        event: "test",
         device_id: "d",
         session_id: "s",
         app_id: "com.test",
         app_version: "1",
         app_build: "1",
-        os_name: "macOS",
+        platform: "macOS",
         os_version: "14"
       )
     ]

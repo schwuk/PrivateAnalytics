@@ -87,13 +87,13 @@ struct AnalyticsActorTests {
     let network = MockNetworkClient()
     let persistence = MockPersistenceClient()
     let event = AnalyticsEvent(
-      name: "persisted",
+      event: "persisted",
       device_id: "d",
       session_id: "s",
       app_id: "com.test",
       app_version: "1",
       app_build: "1",
-      os_name: "macOS",
+      platform: "macOS",
       os_version: "14"
     )
     persistence.eventsToLoad = [event]
@@ -106,7 +106,7 @@ struct AnalyticsActorTests {
     #expect(count == 1)
 
     let events = await actor.queuedEvents
-    #expect(events[0].name == "persisted")
+    #expect(events[0].event == "persisted")
   }
 
   @Test func queueOverflowDropsOldest() async {
@@ -132,7 +132,7 @@ struct AnalyticsActorTests {
 
     // Newest events should survive
     let events = await actor.queuedEvents
-    #expect(events.last?.name == "event_9")
+    #expect(events.last?.event == "event_9")
   }
 
   @Test func partialBatchFailureRequeues5xx() async {
@@ -155,6 +155,6 @@ struct AnalyticsActorTests {
     // Only the 500 should be re-queued
     #expect(count == 1)
     let events = await actor.queuedEvents
-    #expect(events[0].name == "server_error")
+    #expect(events[0].event == "server_error")
   }
 }

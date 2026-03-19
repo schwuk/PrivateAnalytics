@@ -5,7 +5,7 @@ struct DeviceEnvironment: Sendable {
   let sessionId: String
   let appVersion: String
   let appBuild: String
-  let osName: String
+  let platform: String
   let osVersion: String
 
   init(appId: String) {
@@ -25,11 +25,11 @@ struct DeviceEnvironment: Sendable {
     self.appBuild = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
 
     #if os(macOS)
-      self.osName = "macOS"
+      self.platform = "macOS"
     #elseif os(iOS)
-      self.osName = "iOS"
+      self.platform = "iOS"
     #else
-      self.osName = "unknown"
+      self.platform = "unknown"
     #endif
 
     self.osVersion = ProcessInfo.processInfo.operatingSystemVersionString

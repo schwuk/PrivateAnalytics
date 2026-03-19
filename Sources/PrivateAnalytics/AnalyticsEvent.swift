@@ -1,7 +1,7 @@
 import Foundation
 
 public struct AnalyticsEvent: Codable, Sendable, Equatable {
-  public let name: String
+  public let event: String
   public let properties: [String: AnyCodable]
   public let timestamp: Date
   public let device_id: String
@@ -9,11 +9,11 @@ public struct AnalyticsEvent: Codable, Sendable, Equatable {
   public let app_id: String
   public let app_version: String
   public let app_build: String
-  public let os_name: String
+  public let platform: String
   public let os_version: String
 
   public init(
-    name: String,
+    event: String,
     properties: [String: AnyCodable] = [:],
     timestamp: Date = .now,
     device_id: String,
@@ -21,10 +21,10 @@ public struct AnalyticsEvent: Codable, Sendable, Equatable {
     app_id: String,
     app_version: String,
     app_build: String,
-    os_name: String,
+    platform: String,
     os_version: String
   ) {
-    self.name = name
+    self.event = event
     self.properties = properties
     self.timestamp = timestamp
     self.device_id = device_id
@@ -32,7 +32,7 @@ public struct AnalyticsEvent: Codable, Sendable, Equatable {
     self.app_id = app_id
     self.app_version = app_version
     self.app_build = app_build
-    self.os_name = os_name
+    self.platform = platform
     self.os_version = os_version
   }
 }
